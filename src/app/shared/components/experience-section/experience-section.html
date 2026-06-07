@@ -1,0 +1,24 @@
+<section class="experience section-padding" id="experience">
+  <div class="container-custom">
+    <div class="section-header" scrollAnimate="fadeUp">
+      <span class="section-label">The Experience</span>
+      <h2>More Than a Meal</h2>
+      <p>Step inside and discover the warmth, craftsmanship, and hospitality that define Sri Devi.</p>
+    </div>
+
+    <div class="experience-items">
+      @for (item of items(); track item.id; let i = $index; let odd = $odd) {
+        <article class="exp-card" [class.reversed]="odd" scrollAnimate="fadeUp" [animDelay]="i * 120">
+          <div class="exp-image">
+            <img [src]="item.media.media_url" [alt]="item.title" loading="lazy" />
+            <span class="exp-category-badge">{{ item.category }}</span>
+          </div>
+          <div class="exp-content">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

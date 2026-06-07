@@ -1,0 +1,38 @@
+.modal-backdrop { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 2rem; animation: fade-in 0.3s; }
+.modal-card { position: relative; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; border-radius: var(--radius-xl); animation: scale-in 0.4s cubic-bezier(0.22,1,0.36,1); }
+.modal-close-btn { position: absolute; top: 1rem; right: 1rem; z-index: 5; background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-white); transition: background 0.3s; }
+.modal-close-btn:hover { background: rgba(255,255,255,0.3); }
+
+.modal-image { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.modal-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.veg-badge { position: absolute; bottom: 1rem; left: 1rem; padding: 0.375rem 0.875rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.veg-badge.veg { background: var(--color-green); color: white; }
+.veg-badge.non-veg { background: var(--color-primary); color: white; }
+.veg-badge.egg { background: var(--color-gold); color: var(--color-dark); }
+
+.modal-body { padding: 2rem; }
+.modal-body h3 { font-size: 1.5rem; color: var(--color-white); margin-bottom: 0.75rem; }
+.modal-desc { color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 1.5rem; }
+
+.modal-meta { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+.meta-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); font-weight: 600; }
+.meta-item span:last-child { color: var(--color-white); font-weight: 500; text-transform: capitalize; }
+
+.spice-level[data-level="mild"] { color: var(--color-green-light); }
+.spice-level[data-level="medium"] { color: var(--color-gold); }
+.spice-level[data-level="hot"] { color: #FF6B35; }
+.spice-level[data-level="extra-hot"] { color: var(--color-primary); }
+
+.modal-ingredients { margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.08); }
+.modal-ingredients h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gold); margin-bottom: 0.5rem; font-family: var(--font-body); }
+.modal-ingredients p { font-size: 0.875rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+.modal-price { font-family: var(--font-heading); font-size: 2rem; color: var(--color-gold); font-weight: 700; }
+.price-symbol { font-size: 1.25rem; margin-right: 0.125rem; }
+
+@media (max-width: 768px) {
+  .modal-card { max-width: 100%; margin: 0 1rem; }
+  .modal-image { height: 220px; }
+}

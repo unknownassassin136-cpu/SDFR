@@ -1,0 +1,66 @@
+<div class="about-page">
+  <div class="page-hero">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=80" alt="About Sri Devi Family Restaurant" loading="eager" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Our Story</h1>
+      <p>A family tradition of authentic flavors</p>
+    </div>
+  </div>
+
+  <div class="container-custom section-padding">
+    <!-- Vision & Mission -->
+    <div class="vm-grid">
+      <div class="vm-card" scrollAnimate="fadeUp">
+        <h3>Our Vision</h3>
+        <p>To be the most cherished family restaurant in Rajahmundry, where every meal creates lasting memories and every guest is treated as family.</p>
+      </div>
+      <div class="vm-card" scrollAnimate="fadeUp" [animDelay]="150">
+        <h3>Our Mission</h3>
+        <p>To preserve and celebrate the rich culinary heritage of Andhra Pradesh through authentic recipes, the freshest ingredients, and heartfelt hospitality.</p>
+      </div>
+    </div>
+
+    <!-- Story Section -->
+    <div class="story-section" scrollAnimate="fadeUp">
+      <div class="story-content">
+        <span class="section-label">The Kitchen</span>
+        <h2>Where Every Dish Begins</h2>
+        <p>Our kitchen is the heart of Sri Devi. Here, time-honored recipes passed through generations meet the finest ingredients sourced from local markets each morning. Every curry is slow-cooked, every biryani layered by hand, and every naan pressed fresh from the tandoor.</p>
+        <p>We believe that great food cannot be rushed. It demands patience, precision, and a genuine love for the craft. That is the philosophy that guides everything we create.</p>
+      </div>
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=700&q=80" alt="Our kitchen" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Chef Section -->
+    <div class="chef-section" scrollAnimate="fadeUp">
+      <div class="chef-image">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&q=80" alt="Our Head Chef" loading="lazy" />
+      </div>
+      <div class="chef-content">
+        <span class="section-label">The Chef</span>
+        <h2>The Heart Behind the Flavors</h2>
+        <p>Our head chef brings decades of experience and an unwavering commitment to authenticity. Trained in the traditional kitchens of Hyderabad and the coastal belt of Andhra, he combines classical technique with a deep understanding of regional ingredients.</p>
+        <p>Every menu creation undergoes rigorous tasting and refinement until it meets the exacting standards our guests have come to expect.</p>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline-section">
+      <h2 class="timeline-title" scrollAnimate="fadeUp">Our Journey</h2>
+      <div class="timeline">
+        @for (item of timeline; track item.year; let i = $index) {
+          <div class="timeline-item" scrollAnimate="fadeUp" [animDelay]="i * 150">
+            <div class="timeline-marker"></div>
+            <div class="timeline-card">
+              <h4>{{ item.year }}</h4>
+              <p>{{ item.desc }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

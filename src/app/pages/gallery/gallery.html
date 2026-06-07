@@ -1,0 +1,43 @@
+<div class="gallery-page">
+  <div class="page-hero">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=80" alt="Our Gallery" loading="eager" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Our Gallery</h1>
+      <p>Visual moments from Sri Devi Family Restaurant</p>
+    </div>
+  </div>
+
+  <div class="container-custom section-padding">
+    <!-- Category Tabs -->
+    <div class="category-tabs" scrollAnimate="fadeUp">
+      @for (cat of categories; track cat) {
+        <button class="tab" [class.active]="activeCategory() === cat" (click)="setCategory(cat)">{{ cat }}</button>
+      }
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="masonry-grid">
+      @for (item of filteredItems; track item.id; let i = $index) {
+        <div class="masonry-item" [class.tall]="i % 4 === 0" (click)="openModal(item)" scrollAnimate="fadeUp">
+          <img [src]="item.media.media_url" [alt]="'Gallery image - ' + item.category" loading="lazy" />
+          <div class="masonry-overlay">
+            <span class="masonry-category">{{ item.category }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+@if (modalItem()) {
+  <div class="gallery-modal" (click)="closeModal()" role="dialog" aria-label="Image preview">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeModal()" aria-label="Close image">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <img [src]="modalItem()!.media.media_url" [alt]="modalItem()!.category" />
+    </div>
+  </div>
+}

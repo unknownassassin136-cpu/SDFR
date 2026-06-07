@@ -1,0 +1,22 @@
+<section class="specials-strip" aria-label="Today's specials" role="marquee">
+  <div class="strip-track">
+    <!-- Duplicated for seamless infinite loop -->
+    @for (item of specials(); track item.id) {
+      <div class="strip-item">
+        <img [src]="item.media.media_url" [alt]="item.dish_name" class="strip-img" loading="lazy" />
+        <span class="strip-name">{{ item.dish_name }}</span>
+        <span class="strip-desc">{{ item.short_description }}</span>
+        <span class="strip-divider" aria-hidden="true"></span>
+      </div>
+    }
+    <!-- Duplicate for seamless loop -->
+    @for (item of specials(); track item.id + '-dup') {
+      <div class="strip-item">
+        <img [src]="item.media.media_url" [alt]="item.dish_name" class="strip-img" loading="lazy" />
+        <span class="strip-name">{{ item.dish_name }}</span>
+        <span class="strip-desc">{{ item.short_description }}</span>
+        <span class="strip-divider" aria-hidden="true"></span>
+      </div>
+    }
+  </div>
+</section>

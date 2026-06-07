@@ -1,0 +1,56 @@
+.menu-portal { background: var(--color-cream-dark); min-height: 80vh; display: flex; align-items: center; }
+
+.portal-center { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 500px; position: relative; width: 100%; }
+
+/* Trigger State */
+.portal-trigger { text-align: center; cursor: pointer; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+.portal-trigger:hover { transform: scale(1.03); }
+
+.portal-image { width: 240px; height: 240px; border-radius: 50%; overflow: hidden; margin: 0 auto 2rem; position: relative; box-shadow: 0 8px 40px rgba(178, 34, 34, 0.15); border: 4px solid var(--color-gold); }
+.portal-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.portal-trigger:hover .portal-image img { transform: scale(1.1); }
+
+.portal-glow { position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--color-gold); opacity: 0.3; animation: pulse-glow 2s ease-in-out infinite; }
+@keyframes pulse-glow { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.08); opacity: 0.6; } }
+
+.portal-heading { font-size: 2.25rem; margin-bottom: 0.5rem; }
+.portal-sub { color: var(--color-muted); font-size: 1rem; }
+
+/* Expanded Radial */
+.portal-expanded { position: relative; width: 500px; height: 500px; display: flex; align-items: center; justify-content: center; }
+
+.portal-hub { width: 80px; height: 80px; border-radius: 50%; background: var(--color-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2; }
+.hub-text { color: var(--color-white); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+.portal-close { position: absolute; top: -2rem; right: -2rem; background: var(--color-white); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-card); transition: transform 0.3s; z-index: 5; }
+.portal-close:hover { transform: scale(1.1); }
+
+.radial-item { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; cursor: pointer; transition: all 0.4s cubic-bezier(0.22,1,0.36,1); animation: radial-in 0.5s cubic-bezier(0.22,1,0.36,1) forwards; opacity: 0; }
+@keyframes radial-in { from { opacity: 0; transform: translate(0,0) scale(0.5); } to { opacity: 1; } }
+.radial-item:hover { z-index: 3; }
+.radial-item:hover .radial-image { transform: scale(1.2); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+
+.radial-image { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; border: 3px solid var(--color-white); box-shadow: var(--shadow-card); transition: all 0.4s cubic-bezier(0.22,1,0.36,1); }
+.radial-image img { width: 100%; height: 100%; object-fit: cover; }
+.radial-name { font-size: 0.75rem; font-weight: 600; color: var(--color-dark); white-space: nowrap; }
+
+/* Category Detail */
+.category-detail { animation: scale-in 0.4s cubic-bezier(0.22,1,0.36,1); text-align: center; max-width: 700px; width: 100%; }
+.detail-back { display: inline-flex; align-items: center; gap: 0.375rem; background: none; border: none; color: var(--color-muted); cursor: pointer; font-size: 0.875rem; font-weight: 500; margin-bottom: 1.5rem; transition: color 0.3s; }
+.detail-back:hover { color: var(--color-primary); }
+
+.detail-title { font-size: 2rem; margin-bottom: 2rem; color: var(--color-primary); }
+
+.detail-items { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; }
+.detail-card { display: flex; gap: 1rem; padding: 1rem; background: var(--color-white); border-radius: var(--radius-md); box-shadow: var(--shadow-card); transition: transform 0.3s, box-shadow 0.3s; }
+.detail-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+.detail-card img { width: 70px; height: 70px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+.detail-info h4 { font-size: 0.9375rem; font-family: var(--font-body); font-weight: 600; margin-bottom: 0.25rem; }
+.detail-info p { font-size: 0.8rem; color: var(--color-muted); line-height: 1.4; }
+
+@media (max-width: 768px) {
+  .portal-expanded { width: 300px; height: 300px; }
+  .radial-image { width: 56px; height: 56px; }
+  .radial-name { font-size: 0.625rem; }
+  .portal-image { width: 180px; height: 180px; }
+  .detail-items { grid-template-columns: 1fr; }
+}

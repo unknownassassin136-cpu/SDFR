@@ -1,0 +1,77 @@
+.specials-strip {
+  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+  overflow: hidden;
+  position: relative;
+}
+
+.strip-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  animation: ticker-scroll 30s linear infinite;
+  padding: 0.875rem 0;
+}
+
+.specials-strip:hover .strip-track {
+  animation-play-state: paused;
+}
+
+.strip-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 1.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.strip-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.strip-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--color-dark);
+  letter-spacing: 0.01em;
+}
+
+.strip-desc {
+  font-size: 0.8rem;
+  color: rgba(29, 29, 29, 0.7);
+  font-weight: 400;
+}
+
+.strip-divider {
+  width: 5px;
+  height: 5px;
+  background: rgba(29, 29, 29, 0.3);
+  border-radius: 50%;
+  margin-left: 1rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .strip-track {
+    padding: 0.625rem 0;
+  }
+
+  .strip-name {
+    font-size: 0.8rem;
+  }
+
+  .strip-desc {
+    display: none;
+  }
+
+  .strip-img {
+    width: 28px;
+    height: 28px;
+  }
+}

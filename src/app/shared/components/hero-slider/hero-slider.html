@@ -1,0 +1,45 @@
+<section class="hero" aria-label="Featured dishes showcase">
+  <!-- Background Images -->
+  <div class="hero-backgrounds">
+    @for (item of heroItems(); track item.id; let i = $index) {
+      <div class="hero-bg" [class.active]="i === currentIndex()">
+        <img [src]="item.media.media_url" [alt]="item.title" loading="eager" />
+      </div>
+    }
+  </div>
+
+  <!-- Overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    @if (currentHero; as hero) {
+      <div class="hero-text" [class.animate]="true">
+        <h1 class="hero-title">{{ hero.title }}</h1>
+        <p class="hero-subtitle">{{ hero.subtitle }}</p>
+        <div class="hero-actions">
+          <a routerLink="/menu" class="btn btn-primary">Explore Menu</a>
+          <a routerLink="/contact" class="btn btn-outline">Reserve a Table</a>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Floating Cards -->
+  <div class="floating-cards">
+    @for (item of floatingItems; track item.id; let i = $index) {
+      <div class="floating-card" [style.animation-delay]="(i * 0.15) + 's'">
+        <img [src]="item.media.media_url" [alt]="item.name" loading="eager" />
+        <div class="card-info">
+          <h4>{{ item.name }}</h4>
+          <p>{{ item.description | slice:0:50 }}...</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator" aria-hidden="true">
+    <div class="scroll-line"></div>
+  </div>
+</section>

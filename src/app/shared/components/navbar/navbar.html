@@ -1,0 +1,41 @@
+<nav class="navbar" [class.scrolled]="isScrolled()" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <!-- Logo -->
+    <a routerLink="/" class="navbar-logo" (click)="closeMobile()">
+      <span class="logo-text">{{ brand().restaurant_name }}</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="nav-links" role="menubar">
+      @for (link of navLinks; track link.route) {
+        <li role="none">
+          <a [routerLink]="link.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: link.route === '/'}" role="menuitem">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" (click)="toggleMobile()" [attr.aria-expanded]="isMobileOpen()" aria-label="Toggle navigation menu">
+      <span class="hamburger" [class.open]="isMobileOpen()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Mobile Overlay -->
+  @if (isMobileOpen()) {
+    <div class="mobile-overlay" (click)="closeMobile()">
+      <div class="mobile-menu" (click)="$event.stopPropagation()">
+        <ul role="menu">
+          @for (link of navLinks; track link.route) {
+            <li role="none">
+              <a [routerLink]="link.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: link.route === '/'}" role="menuitem" (click)="closeMobile()">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  }
+</nav>

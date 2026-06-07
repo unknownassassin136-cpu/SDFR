@@ -1,0 +1,47 @@
+<div class="menu-page">
+  <!-- Hero Banner -->
+  <div class="page-hero">
+    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1400&q=80" alt="Our Menu" loading="eager" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Our Menu</h1>
+      <p>A curated collection of authentic flavors</p>
+    </div>
+  </div>
+
+  <div class="container-custom section-padding">
+    <!-- Category Tabs -->
+    <div class="category-tabs" scrollAnimate="fadeUp">
+      <button class="tab" [class.active]="menuService.activeCategory() === 'all'" (click)="selectCategory('all')">All</button>
+      @for (cat of contentService.categories(); track cat.id) {
+        <button class="tab" [class.active]="menuService.activeCategory() === cat.id" (click)="selectCategory(cat.id)">{{ cat.name }}</button>
+      }
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-grid">
+      @for (item of menuService.filteredItems(); track item.id) {
+        <div class="menu-card" (click)="openItem(item)" tabindex="0" (keydown.enter)="openItem(item)" scrollAnimate="fadeUp">
+          <div class="menu-card-image">
+            <img [src]="item.media.media_url" [alt]="item.name" loading="lazy" />
+            <span class="veg-indicator" [class.veg]="item.veg_type === 'veg'" [class.non-veg]="item.veg_type === 'non-veg'">
+              <span class="veg-dot"></span>
+            </span>
+          </div>
+          <div class="menu-card-body">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description | slice:0:90 }}...</p>
+            <div class="card-footer">
+              @if (contentService.showServing()) { <span class="card-meta">{{ item.serving }}</span> }
+              @if (contentService.showPrices() && item.price) {
+                <span class="card-price">&#8377;{{ item.price }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<app-menu-modal [item]="selectedItem()" (close)="closeItem()" />

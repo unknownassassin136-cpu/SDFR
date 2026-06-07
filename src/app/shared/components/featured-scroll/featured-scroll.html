@@ -1,0 +1,40 @@
+<section class="featured section-padding" id="featured">
+  <div class="container-custom">
+    <div class="section-header" scrollAnimate="fadeUp">
+      <span class="section-label">Signature Collection</span>
+      <h2>Dishes That Define Us</h2>
+      <p>Each dish carries a story, a tradition, and the unwavering dedication of our kitchen.</p>
+    </div>
+
+    <div class="featured-showcase">
+      <!-- Image Side (Sticky) -->
+      <div class="featured-image-wrap">
+        @for (item of items(); track item.id; let i = $index) {
+          <div class="featured-image" [class.active]="i === activeIndex()">
+            <img [src]="item.media.media_url" [alt]="item.name" loading="lazy" />
+            @if (item.badge) {
+              <span class="featured-badge">{{ item.badge }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Text Cards (Scrollable) -->
+      <div class="featured-cards">
+        @for (item of items(); track item.id; let i = $index) {
+          <div class="featured-card" [class.active]="i === activeIndex()" (mouseenter)="setActive(i)" (focus)="setActive(i)" tabindex="0" scrollAnimate="fadeUp" [animDelay]="i * 100">
+            <div class="card-number">{{ (i + 1).toString().padStart(2, '0') }}</div>
+            <h3>{{ item.name }}</h3>
+            <p class="card-desc">{{ item.description }}</p>
+            @if (item.chef_note) {
+              <blockquote class="chef-note">
+                <span class="note-label">Chef's Note</span>
+                {{ item.chef_note }}
+              </blockquote>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+.reviews { background: var(--color-cream-dark); overflow: hidden; }
+.section-header { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
+.section-label { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-gold); margin-bottom: 0.75rem; }
+.section-header h2 { margin-bottom: 1rem; }
+
+.reviews-track-wrapper { overflow: hidden; margin: 0 -2rem; padding: 1rem 0; }
+.reviews-track { display: flex; gap: 1.5rem; width: max-content; animation: ticker-scroll 40s linear infinite; }
+.reviews-track.paused { animation-play-state: paused; }
+
+.review-card { flex-shrink: 0; width: 360px; background: var(--color-white); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-card); border: 1px solid rgba(0,0,0,0.04); transition: transform 0.3s, box-shadow 0.3s; }
+.review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+
+.review-stars { display: flex; gap: 0.25rem; margin-bottom: 1rem; }
+.review-text { font-size: 0.9375rem; color: var(--color-muted); line-height: 1.7; font-style: italic; margin-bottom: 1.25rem; min-height: 80px; }
+.review-author { font-weight: 600; font-size: 0.9375rem; color: var(--color-dark); position: relative; padding-top: 1rem; border-top: 1px solid var(--color-cream-dark); }
+
+@media (max-width: 768px) {
+  .review-card { width: 280px; padding: 1.5rem; }
+}
