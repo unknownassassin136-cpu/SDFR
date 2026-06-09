@@ -15,6 +15,7 @@ export class GoogleSheetService {
   private readonly tabs: Record<string, string> = {
     hero_items: 'Hero',
     todays_specials: 'Specials',
+    featured_items: 'Featured',
     categories: 'Categories',
     menu_items: 'Menu',
     gallery: 'Gallery',

@@ -97,6 +97,16 @@ export class ContentService {
       );
       if (todaysSpecials && todaysSpecials.length > 0) this._todaysSpecials.set(todaysSpecials);
 
+      const featuredItems = await this.sheetService.fetchTab<FeaturedItem>('featured_items', rows => 
+        rows.map(r => ({
+          id: r['id'], name: r['name'], description: r['description'],
+          chef_note: r['chef_note'] || '', badge: r['badge'] || '',
+          media: { media_url: r['media_url'], media_type: 'image' },
+          active: true
+        }))
+      );
+      if (featuredItems && featuredItems.length > 0) this._featuredItems.set(featuredItems);
+
       const categories = await this.sheetService.fetchTab<Category>('categories', rows => 
         rows.map((r, i) => ({ id: r['id'], name: r['name'], description: r['description'], active: true, display_order: i, icon_url: r['icon_url'] || '', cover: { media_url: r['cover_url'] || '', media_type: 'image' } }))
       );
